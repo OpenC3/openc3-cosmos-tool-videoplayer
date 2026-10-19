@@ -120,18 +120,12 @@ export default {
       uploading: false,
       openConfig: false,
       saveConfig: false,
+      title: 'Video Player',
+      toolName: 'video-player',
+      videoStyle: 'max-height: calc(100vh - 118px)',
     }
   },
   computed: {
-    title: function () {
-      return 'Video Player'
-    },
-    toolName: function () {
-      return 'video-player'
-    },
-    videoStyle: function () {
-      return 'max-height: calc(100vh - 118px)'
-    },
     menus: function () {
       return [
         {
