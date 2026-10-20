@@ -8,15 +8,20 @@ const DEFAULT_EXTENSIONS = ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json']
 export default defineConfig((options) => {
   return {
     build: {
-      outDir: 'tools/videoplayer',
+      outDir: 'tools',
       emptyOutDir: true,
+      sourcemap: true, // plugin installer expects <widget>.umd.min.js.map
       rollupOptions: {
-        input: 'src/main.js',
+        input: {
+          'videoplayer/main': resolve(__dirname, 'src/main.js'),
+          'widgets/VideoplayerWidget/VideoplayerWidget': resolve(__dirname, 'src/widgets/VideoplayerWidget.vue'),
+        },
         output: {
           format: 'systemjs',
           hashCharacters: 'hex',
-          entryFileNames: '[name].js',
-          chunkFileNames: '[name]-[hash:20].js',
+          // DynamicWidget in @openc3/vue-common imports widgets as <name>.umd.min.js
+          entryFileNames: (chunk) => (chunk.name.startsWith('widgets/') ? '[name].umd.min.js' : '[name].js'),
+          chunkFileNames: 'videoplayer/[name]-[hash:20].js',
           assetFileNames: 'assets/[name]-[hash][extname]',
         },
         external: ['single-spa', 'vue', 'vuex', 'vue-router', 'vuetify'],
