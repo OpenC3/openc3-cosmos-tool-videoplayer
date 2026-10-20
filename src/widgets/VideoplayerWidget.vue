@@ -22,7 +22,7 @@
 </template>
 
 <script>
-import Widget from '@cosmosc2/tool-common/src/components/widgets/Widget'
+import { Widget } from '@openc3/vue-common/widgets'
 import VideoPlayer from '../tools/VideoPlayer/VideoPlayer.vue'
 
 export default {
