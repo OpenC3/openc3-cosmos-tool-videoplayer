@@ -24,6 +24,8 @@
 # This file may also be used under the terms of a commercial license
 # if purchased from OpenC3, Inc.
 
+require 'json'
+
 # Create the overall gemspec
 spec = Gem::Specification.new do |s|
   s.name = 'openc3-cosmos-tool-videoplayer'
@@ -41,7 +43,8 @@ spec = Gem::Specification.new do |s|
   if ENV['VERSION']
     s.version = ENV['VERSION'].dup
   else
-    s.version = '0.0.0'
+    package = JSON.parse(File.read(File.join(__dir__, 'package.json')))
+    s.version = package['version']
   end
   s.licenses = ['MIT']
 
