@@ -9,18 +9,16 @@ export default defineConfig((options) => {
   return {
     build: {
       outDir: 'tools',
-      emptyOutDir: true,
+      emptyOutDir: true, // widget is built after this, by vite-VideoplayerWidget.config.js
       sourcemap: true, // plugin installer expects <widget>.umd.min.js.map
       rollupOptions: {
         input: {
           'videoplayer/main': resolve(__dirname, 'src/main.js'),
-          'widgets/VideoplayerWidget/VideoplayerWidget': resolve(__dirname, 'src/widgets/VideoplayerWidget.vue'),
         },
         output: {
           format: 'systemjs',
           hashCharacters: 'hex',
-          // DynamicWidget in @openc3/vue-common imports widgets as <name>.umd.min.js
-          entryFileNames: (chunk) => (chunk.name.startsWith('widgets/') ? '[name].umd.min.js' : '[name].js'),
+          entryFileNames: '[name].js',
           chunkFileNames: 'videoplayer/[name]-[hash:20].js',
           assetFileNames: 'assets/[name]-[hash][extname]',
         },
