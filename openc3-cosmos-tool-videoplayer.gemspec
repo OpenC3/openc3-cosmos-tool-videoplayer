@@ -18,14 +18,16 @@
 # copyright holder
 
 # Modified by OpenC3, Inc.
-# All changes Copyright 2025, OpenC3, Inc.
+# All changes Copyright 2026, OpenC3, Inc.
 # All Rights Reserved
 #
 # This file may also be used under the terms of a commercial license
 # if purchased from OpenC3, Inc.
 
+require 'json'
+
 # Create the overall gemspec
-spec = Gem::Specification.new do |s|
+Gem::Specification.new do |s|
   s.name = 'openc3-cosmos-tool-videoplayer'
   s.summary = 'Video Player Tool'
   s.description = <<-EOF
@@ -41,15 +43,16 @@ spec = Gem::Specification.new do |s|
   if ENV['VERSION']
     s.version = ENV['VERSION'].dup
   else
-    s.version = '0.0.0'
+    package = JSON.parse(File.read(File.join(__dir__, 'package.json')))
+    s.version = package['version']
   end
   s.licenses = ['MIT']
 
   s.files = Dir.glob("{targets,lib,procedures,public,tools,microservices}/**/*") + %w(Rakefile LICENSE.txt README.md plugin.txt)
 
   s.metadata = {
-    "openc3_store_keywords" => "tool, video, streaming",
+    "openc3_store_keywords" => "video, streaming",
     "source_code_uri" => "https://github.com/OpenC3/openc3-cosmos-tool-videoplayer",
-    "openc3_cosmos_minimum_version" => "6.0.0"
+    "openc3_cosmos_minimum_version" => "7.0.0"
   }
 end

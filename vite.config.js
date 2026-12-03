@@ -8,15 +8,18 @@ const DEFAULT_EXTENSIONS = ['.mjs', '.js', '.ts', '.jsx', '.tsx', '.json']
 export default defineConfig((options) => {
   return {
     build: {
-      outDir: 'tools/videoplayer',
-      emptyOutDir: true,
+      outDir: 'tools',
+      emptyOutDir: true, // widget is built after this, by vite-VideoplayerWidget.config.js
+      sourcemap: true, // plugin installer expects <widget>.umd.min.js.map
       rollupOptions: {
-        input: 'src/main.js',
+        input: {
+          'videoplayer/main': resolve(__dirname, 'src/main.js'),
+        },
         output: {
           format: 'systemjs',
           hashCharacters: 'hex',
           entryFileNames: '[name].js',
-          chunkFileNames: '[name]-[hash:20].js',
+          chunkFileNames: 'videoplayer/[name]-[hash:20].js',
           assetFileNames: 'assets/[name]-[hash][extname]',
         },
         external: ['single-spa', 'vue', 'vuex', 'vue-router', 'vuetify'],

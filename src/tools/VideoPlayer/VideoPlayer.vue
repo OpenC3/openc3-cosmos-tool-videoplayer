@@ -17,7 +17,7 @@
 # copyright holder
 
 # Modified by OpenC3, Inc.
-# All changes Copyright 2025, OpenC3, Inc.
+# All changes Copyright 2026, OpenC3, Inc.
 # All Rights Reserved
 #
 # This file may also be used under the terms of a commercial license
@@ -120,18 +120,12 @@ export default {
       uploading: false,
       openConfig: false,
       saveConfig: false,
+      title: 'Video Player',
+      toolName: 'video-player',
+      videoStyle: 'max-height: calc(100vh - 118px)',
     }
   },
   computed: {
-    title: function () {
-      return 'Video Player'
-    },
-    toolName: function () {
-      return 'video-player'
-    },
-    videoStyle: function () {
-      return 'max-height: calc(100vh - 118px)'
-    },
     menus: function () {
       return [
         {
@@ -171,11 +165,11 @@ export default {
     source: {
       immediate: true,
       handler: function (newVal, oldVal) {
-        if (oldVal && oldVal.type !== 'static') {
+        if (oldVal && oldVal.type && oldVal.type !== 'static') {
           // clean up the old hls stream if there is one so the player is ready for a new one
           this.hls.detachMedia()
         }
-        if (newVal.type !== 'static') {
+        if (newVal.type && newVal.type !== 'static') {
           this.$nextTick(() => {
             this.hls.loadSource(newVal.url)
             this.hls.attachMedia(this.$refs.video)

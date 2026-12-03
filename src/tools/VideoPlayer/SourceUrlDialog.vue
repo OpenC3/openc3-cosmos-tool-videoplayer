@@ -1,5 +1,5 @@
 <!--
-# Copyright 2025 OpenC3, Inc.
+# Copyright 2026 OpenC3, Inc.
 # All Rights Reserved.
 #
 # This program is free software; you can modify and/or redistribute it
@@ -32,8 +32,8 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="primary" text @click="cancel"> Cancel </v-btn>
-        <v-btn color="primary" @click="confirm"> Switch </v-btn>
+        <v-btn color="primary" :disabled="!url" variant="outlined" @click="cancel"> Cancel </v-btn>
+        <v-btn color="primary" variant="flat" @click="confirm"> Switch </v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>

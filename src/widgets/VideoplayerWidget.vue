@@ -15,14 +15,19 @@
 # This program may also be used under the terms of a commercial or
 # enterprise edition license of COSMOS if purchased from the
 # copyright holder
--->
 
+# Modified by OpenC3, Inc.
+# All changes Copyright 2026, OpenC3, Inc.
+# All Rights Reserved
+#
+# This file may also be used under the terms of a commercial license
+# if purchased from OpenC3, Inc.
 <template>
   <video-player :widget-config="parameters[0]" />
 </template>
 
 <script>
-import Widget from '@cosmosc2/tool-common/src/components/widgets/Widget'
+import { Widget } from '@openc3/vue-common/widgets'
 import VideoPlayer from '../tools/VideoPlayer/VideoPlayer.vue'
 
 export default {
