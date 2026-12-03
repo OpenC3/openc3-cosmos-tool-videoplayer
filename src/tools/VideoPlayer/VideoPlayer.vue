@@ -165,11 +165,11 @@ export default {
     source: {
       immediate: true,
       handler: function (newVal, oldVal) {
-        if (oldVal && oldVal.type !== 'static') {
+        if (oldVal && oldVal.type && oldVal.type !== 'static') {
           // clean up the old hls stream if there is one so the player is ready for a new one
           this.hls.detachMedia()
         }
-        if (newVal.type !== 'static') {
+        if (newVal.type && newVal.type !== 'static') {
           this.$nextTick(() => {
             this.hls.loadSource(newVal.url)
             this.hls.attachMedia(this.$refs.video)
