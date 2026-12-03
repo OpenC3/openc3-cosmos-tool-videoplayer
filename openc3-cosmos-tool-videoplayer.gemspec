@@ -53,6 +53,6 @@ Gem::Specification.new do |s|
   s.metadata = {
     "openc3_store_keywords" => "video, streaming",
     "source_code_uri" => "https://github.com/OpenC3/openc3-cosmos-tool-videoplayer",
-    "openc3_cosmos_minimum_version" => "6.0.0"
+    "openc3_cosmos_minimum_version" => "7.0.0"
   }
 end
