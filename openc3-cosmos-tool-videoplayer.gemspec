@@ -31,7 +31,7 @@ Gem::Specification.new do |s|
   s.name = 'openc3-cosmos-tool-videoplayer'
   s.summary = 'Video Player Tool'
   s.description = <<-EOF
-    This plugin provides COSMOS 6 with an integrated video player capable of playing back most common video file types, as well as HLS streams. Included is the top-level tool and a widget that can be used in TlmViewer screens.
+    This plugin provides COSMOS with an integrated video player capable of playing back most common video file types, as well as HLS streams. Included is the top-level tool and a widget that can be used in TlmViewer screens.
   EOF
   s.authors = ['OpenC3, Inc.', 'Gerhard van Andel']
   s.email = ['plugins@openc3.com']
