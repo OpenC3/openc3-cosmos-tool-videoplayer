@@ -29,34 +29,35 @@ import { OpenC3Api } from '@openc3/js-common/services'
 import { createPlaylistBlobUrl } from '.'
 
 export default class extends Hls.DefaultConfig.loader {
-  constructor(config) {
-    super(config)
+  constructor(hlsConfig) {
+    super(hlsConfig)
     this.blobUrl = null // Used to revoke object URLs created by the loader
     this.api = new OpenC3Api()
     const load = this.load.bind(this)
     this.load = function (context, config, callbacks) {
+      // hls.js passes its own config object, so this is the configuration name
+      // the owning VideoPlayer set (see openConfiguration). Don't use the
+      // lastconfig localStorage entry: it belongs to the tool, not to widgets.
+      const configName = hlsConfig.openc3ConfigName
       // For direct external HLS streams let hls.js fetch the variant playlists itself.
-      const cachedConfigName = localStorage['lastconfig__video_player']
       const isExternalUrl =
         typeof context.url === 'string' && /^https?:\/\//i.test(context.url)
-      if (context.type == 'manifest' || !cachedConfigName || isExternalUrl) {
+      if (context.type == 'manifest' || !configName || isExternalUrl) {
         load(context, config, callbacks)
         return
       }
       // Get the playlist data from redis
-      this.api
-        .load_config('video-player', cachedConfigName) // That gets set by VideoPlayer.vue when the user changes streams
-        .then((toolConfig) => {
-          // Revoke the old URL because it's no longer needed
-          URL.revokeObjectURL(this.blobUrl)
-          // Create a blob for the playlist and load that instead
-          context.url = this.blobUrl = createPlaylistBlobUrl(
-            JSON.parse(toolConfig).indexes[
-              context.url.substring(context.url.lastIndexOf('/') + 1)
-            ],
-          )
-          load(context, config, callbacks)
-        })
+      this.api.load_config('video-player', configName).then((toolConfig) => {
+        // Revoke the old URL because it's no longer needed
+        URL.revokeObjectURL(this.blobUrl)
+        // Create a blob for the playlist and load that instead
+        context.url = this.blobUrl = createPlaylistBlobUrl(
+          JSON.parse(toolConfig).indexes[
+            context.url.substring(context.url.lastIndexOf('/') + 1)
+          ],
+        )
+        load(context, config, callbacks)
+      })
     }
   }
 }
