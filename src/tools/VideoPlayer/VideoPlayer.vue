@@ -202,6 +202,9 @@ export default {
   },
   methods: {
     handleSourceConfirm: function (url) {
+      // A typed-in URL isn't a saved configuration, so the playlist loader
+      // has no stored indexes to read
+      this.hls.config.openc3ConfigName = null
       this.source = {
         url: url,
         type: this.hlsOrStatic(url),
@@ -277,6 +280,9 @@ export default {
     openConfiguration: async function (name, remember = true) {
       this.revokeUrls()
       if (remember) localStorage['lastconfig__video_player'] = name
+      // Tell the playlist loader (pLoader.js) which configuration holds the
+      // variant playlists for this player
+      this.hls.config.openc3ConfigName = name
       const response = await this.api.load_config(this.toolName, name)
       if (response) {
         const json = JSON.parse(response)
