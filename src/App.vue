@@ -29,3 +29,14 @@
     <router-view></router-view>
   </v-app>
 </template>
+
+<style>
+/* The tool bundles its own copy of @openc3/vue-common, so TopBar's scoped
+   .app-title style uses a different data-v id than the vue-common styles the
+   host page loads, and never matches. This lives in App.vue (tool only), not
+   VideoPlayer.vue, so the VIDEOPLAYER widget doesn't inject it into other
+   tools' pages. */
+#openc3-menu .app-title {
+  font-size: 2rem;
+}
+</style>
