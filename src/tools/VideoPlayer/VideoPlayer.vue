@@ -25,7 +25,7 @@
 -->
 
 <template>
-  <top-bar v-if="!widgetConfig" :menus="menus" :title="title" />
+  <top-bar v-if="!widget" :menus="menus" :title="title" />
   <video
     v-if="source.type === 'static'"
     :key="source.url"
@@ -102,6 +102,13 @@ export default {
     SourceUrlDialog,
   },
   props: {
+    // True when rendered inside a TlmViewer screen. The widget must never
+    // render the TopBar: it teleports into the app's #openc3-menu and would
+    // replace the host tool's title and menus.
+    widget: {
+      type: Boolean,
+      default: false,
+    },
     widgetConfig: {
       type: String,
       default: null,
@@ -182,8 +189,10 @@ export default {
     },
   },
   mounted: function () {
-    if (this.widgetConfig) {
-      this.openConfiguration(this.widgetConfig, false)
+    if (this.widget) {
+      if (this.widgetConfig) {
+        this.openConfiguration(this.widgetConfig, false)
+      }
     } else if (localStorage['lastconfig__video_player']) {
       this.openConfiguration(localStorage['lastconfig__video_player'])
     }
@@ -297,9 +306,3 @@ export default {
   },
 }
 </script>
-
-<style>
-#openc3-menu .app-title {
-  font-size: 2rem;
-}
-</style>
