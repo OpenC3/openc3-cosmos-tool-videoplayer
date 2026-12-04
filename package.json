@@ -2,6 +2,7 @@
   "name": "@openc3/tool-videoplayer",
   "version": "1.1.5",
   "private": true,
+  "packageManager": "pnpm@11.21.0",
   "scripts": {
     "serve": "vite build --watch --mode dev-server",
     "build": "vite build && vite build -c vite-VideoplayerWidget.config.js",
