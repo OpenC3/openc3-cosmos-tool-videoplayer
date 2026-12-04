@@ -122,6 +122,9 @@ export default {
         pLoader,
       }),
       source: {},
+      // Bumped each time a source is chosen so a slow openConfiguration that
+      // was overtaken by a newer choice doesn't install its source
+      sourceRequestId: 0,
       sourceDialog: false,
       uploadDialog: false,
       uploading: false,
@@ -202,6 +205,7 @@ export default {
   },
   methods: {
     handleSourceConfirm: function (url) {
+      this.sourceRequestId++
       // A typed-in URL isn't a saved configuration, so the playlist loader
       // has no stored indexes to read
       this.hls.config.openc3ConfigName = null
@@ -214,11 +218,12 @@ export default {
       // blob type has no extension, but we already know if we're using a blob or not
       return url.match(hlsPlaylistFilenameRegex) ? 'hls' : 'static'
     },
-    loadFile: async function (filename) {
+    loadFile: async function (filename, requestId) {
       const { data: presignedRequest } = await Api.get(
         `/openc3-api/storage/download/${filename}`,
         { params: { bucket: 'OPENC3_CONFIG_BUCKET' } },
       )
+      if (requestId !== this.sourceRequestId) return
       this.source = {
         url: presignedRequest.url,
         type: 'static',
@@ -280,11 +285,14 @@ export default {
     openConfiguration: async function (name, remember = true) {
       this.revokeUrls()
       if (remember) localStorage['lastconfig__video_player'] = name
-      // Tell the playlist loader (pLoader.js) which configuration holds the
-      // variant playlists for this player
-      this.hls.config.openc3ConfigName = name
+      const requestId = ++this.sourceRequestId
       const response = await this.api.load_config(this.toolName, name)
+      // A newer source was chosen while this one loaded
+      if (requestId !== this.sourceRequestId) return
       if (response) {
+        // Tell the playlist loader (pLoader.js) which configuration holds the
+        // variant playlists for this player
+        this.hls.config.openc3ConfigName = name
         const json = JSON.parse(response)
         if ('manifest' in json) {
           // response is encoded m3u8 files
@@ -294,7 +302,7 @@ export default {
           }
         } else if ('filename' in json) {
           // response is a file in S3 that needs to be loaded with a presigned request
-          await this.loadFile(json.filename)
+          await this.loadFile(json.filename, requestId)
         } else if ('url' in json) {
           // response is something that's hosted elsewhere
           this.source = {
